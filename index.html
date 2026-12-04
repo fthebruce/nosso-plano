@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1F4E4A">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0b1110" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.json">
 <link rel="icon" href="icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icone-192.png">
@@ -17,8 +17,7 @@
    COLOUR white ground, family green #1F4E4A leads, coral #E07A5F for over-limit, sun #F2C14E for wins
    TYPE Lora for figures and titles + DM Sans for everything else
    LAYOUT one phone column, tab bar at the bottom, big + button; same column centred on a laptop */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1716);--card:light-dark(#f6f3ee,#18221f);--ink:light-dark(#1f2624,#ecf1ef);--soft:light-dark(#5e6b68,#9db0aa);--line:light-dark(#e7e1d6,#2a3632);--verde:light-dark(#1F4E4A,#7fc4b3);--verdef:light-dark(#dce8e2,#1d3a35);--coral:light-dark(#d0603f,#f08a6c);--coralf:light-dark(#fbe3da,#3a221b);--sol:#F2C14E;--solf:light-dark(#fcf1d2,#3a3218)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--card:#f6f3ee;--ink:#1f2624;--soft:#56625f;--line:#e2dbcf;--verde:#1F4E4A;--on-verde:#ffffff;--verdef:#dce8e2;--coral:#b0441f;--on-coral:#ffffff;--coralf:#fbe3da;--sol:#E0A92A;--solf:#fcf1d2;--carro:#3E7C6F;--hero:#1F4E4A;--on-hero:#ffffff;--trilho:#e9e3d8;--sombra:rgba(196,85,47,.35)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1110;--card:#18221f;--ink:#f3f7f5;--soft:#b9c8c3;--line:#34443f;--verde:#8ad6c2;--on-verde:#08201c;--verdef:#1d3a35;--coral:#ff9d80;--on-coral:#2a0f06;--coralf:#3a221b;--sol:#F6C95A;--solf:#3a3218;--carro:#8fc3ee;--hero:#173a35;--on-hero:#f3f7f5;--trilho:#2c3a36;--sombra:rgba(0,0,0,.5)}}:root[data-theme=dark]{color-scheme:dark;--bg:#0b1110;--card:#18221f;--ink:#f3f7f5;--soft:#b9c8c3;--line:#34443f;--verde:#8ad6c2;--on-verde:#08201c;--verdef:#1d3a35;--coral:#ff9d80;--on-coral:#2a0f06;--coralf:#3a221b;--sol:#F6C95A;--solf:#3a3218;--carro:#8fc3ee;--hero:#173a35;--on-hero:#f3f7f5;--trilho:#2c3a36;--sombra:rgba(0,0,0,.5)}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;padding-top:env(safe-area-inset-top);background:var(--bg);color:var(--ink);font:16px/1.5 'DM Sans',system-ui,sans-serif;overflow-x:clip}
@@ -30,11 +29,10 @@ h1{font:700 26px/1.1 Lora,serif;margin:0;color:var(--verde);letter-spacing:-.01e
 .mes b{font-weight:700;min-width:5.2em;text-align:center;white-space:nowrap}
 .ic{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:18px}
 .ic:focus-visible,.btn:focus-visible,.tab:focus-visible,.chip:focus-visible{outline:3px solid var(--sol);outline-offset:2px}
-.hero{background:var(--verde);color:#fff;border-radius:20px;padding:18px 18px 16px;margin-bottom:16px}
-:root[data-theme=dark] .hero{color:#0f1716}
-.hero .lbl{font-size:14px;opacity:.85}
+.hero{background:var(--hero);color:var(--on-hero);border-radius:20px;padding:18px 18px 16px;margin-bottom:16px}
+.hero .lbl{font-size:14px;opacity:.9}
 .hero .big{font:700 clamp(34px,9vw,44px)/1.05 Lora,serif;margin:2px 0 6px;white-space:nowrap}
-.hero .sub{font-size:14px;opacity:.9}
+.hero .sub{font-size:14px;opacity:.95}
 .hero .meter{height:10px;border-radius:6px;background:rgba(255,255,255,.22);margin-top:12px;overflow:hidden}
 .hero .meter i{display:block;height:100%;background:var(--sol);border-radius:6px;transition:width .4s}
 h2{font:700 19px/1.2 Lora,serif;margin:22px 0 10px;color:var(--verde)}
@@ -42,7 +40,7 @@ h2{font:700 19px/1.2 Lora,serif;margin:22px 0 10px;color:var(--verde)}
 .env .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .env .nome{font-weight:700}
 .env .resta{font:700 18px Lora,serif;white-space:nowrap}
-.env .bar{height:12px;border-radius:7px;background:var(--line);margin:8px 0 4px;overflow:hidden}
+.env .bar{height:12px;border-radius:7px;background:var(--trilho);margin:8px 0 4px;overflow:hidden}
 .env .bar i{display:block;height:100%;border-radius:7px;background:var(--verde);transition:width .4s}
 .env.alerta .bar i{background:var(--sol)}
 .env.estouro .bar i{background:var(--coral)}
@@ -73,12 +71,11 @@ h2{font:700 19px/1.2 Lora,serif;margin:22px 0 10px;color:var(--verde)}
 .cx .top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .cx .nome{font-weight:700}
 .cx .saldo{font:700 18px Lora,serif;white-space:nowrap}
-.cx .bar{height:12px;border-radius:7px;background:var(--line);margin:8px 0 4px;overflow:hidden}
+.cx .bar{height:12px;border-radius:7px;background:var(--trilho);margin:8px 0 4px;overflow:hidden}
 .cx .bar i{display:block;height:100%;border-radius:7px;transition:width .4s}
 .cx .det{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--soft)}
 .leg{display:flex;justify-content:space-between;font-size:13px;color:var(--soft)}
-.btn{min-height:48px;border-radius:14px;border:0;padding:0 18px;font-weight:700;cursor:pointer;background:var(--verde);color:#fff}
-:root[data-theme=dark] .btn{color:#0f1716}
+.btn{min-height:48px;border-radius:14px;border:0;padding:0 18px;font-weight:700;cursor:pointer;background:var(--verde);color:var(--on-verde)}
 .btn.sec{background:var(--card);color:var(--ink);border:1px solid var(--line)}
 .link{background:none;border:0;color:var(--verde);font-weight:700;cursor:pointer;min-height:44px;padding:0}
 nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom))}
@@ -86,11 +83,11 @@ nav .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(
 .tab{background:none;border:0;min-height:52px;font-size:13px;color:var(--soft);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;border-radius:12px}
 .tab svg{width:22px;height:22px}
 .tab[aria-selected=true]{color:var(--verde);font-weight:700}
-.mais{justify-self:center;width:60px;height:60px;border-radius:50%;border:0;background:var(--coral);color:#fff;font-size:32px;line-height:1;cursor:pointer;box-shadow:0 4px 12px rgba(208,96,63,.35);margin-top:-22px}
+.mais{justify-self:center;width:60px;height:60px;border-radius:50%;border:0;background:var(--coral);color:var(--on-coral);font-size:32px;line-height:1;cursor:pointer;box-shadow:0 4px 14px var(--sombra);position:fixed;right:max(18px,calc(50vw - 262px));bottom:calc(78px + env(safe-area-inset-bottom));z-index:4}
 .mais:focus-visible{outline:3px solid var(--sol);outline-offset:3px}
-.sheet{position:fixed;inset:0;background:rgba(10,20,18,.45);display:none;align-items:flex-end;justify-content:center;z-index:5}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center;z-index:5}
 .sheet.on{display:flex}
-.sheet form{background:var(--bg);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));max-height:92%;overflow:auto}
+.sheet form{background:var(--bg);border-top:1px solid var(--line);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));max-height:92%;overflow:auto}
 .sheet h3{font:700 20px Lora,serif;margin:0 0 12px;color:var(--verde)}
 label.f{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
 .inp{width:100%;min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);padding:0 12px;font-size:16px}
@@ -98,8 +95,7 @@ label.f{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
 .valor{font:700 30px Lora,serif;text-align:center}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{min-height:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);padding:0 14px;cursor:pointer;font-size:15px}
-.chip[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:#fff}
-:root[data-theme=dark] .chip[aria-pressed=true]{color:#0f1716}
+.chip[aria-pressed=true]{background:var(--verde);border-color:var(--verde);color:var(--on-verde);font-weight:700}
 .acoes{display:flex;gap:10px;margin-top:18px}.acoes .btn{flex:1}
 .aj{display:grid;grid-template-columns:minmax(0,1fr) 8em;gap:8px;align-items:center;margin-bottom:8px;font-size:15px}
 .aj .inp{min-height:44px;text-align:right}
@@ -112,6 +108,48 @@ label.f{display:block;font-size:14px;font-weight:700;margin:12px 0 6px}
 button,.chip,.conta,.tab,.mais,.del,.link,input{touch-action:manipulation}
 button:active,.chip:active,.conta:active{transform:scale(.97);opacity:.85}
 .mais:active{transform:scale(.92)}
+
+.pace{position:relative;height:14px;border-radius:8px;background:rgba(255,255,255,.2);margin:14px 0 6px}
+.pace i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--sol)}
+.pace b{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--on-hero)}
+.pace-leg{display:flex;justify-content:space-between;font-size:12px;opacity:.9}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--card);border-radius:14px;padding:12px}
+.kpi .l{font-size:13px;color:var(--soft)}
+.kpi .n{font:700 24px/1.15 Lora,serif;white-space:nowrap}
+.kpi .s{font-size:12px;color:var(--soft)}
+.card{background:var(--card);border-radius:16px;padding:14px 14px 10px;margin-bottom:12px}
+.card h3{font:700 17px/1.2 Lora,serif;margin:0 0 2px;color:var(--ink)}
+.card .cap{font-size:13px;color:var(--soft);margin:0 0 8px}
+.graf{position:relative}
+.graf svg{display:block;width:100%;height:auto;overflow:visible;touch-action:pan-y}
+.graf .grid{stroke:var(--line);stroke-width:1}
+.graf .eixo{fill:var(--soft);font-size:11px;font-family:'DM Sans',system-ui,sans-serif}
+.graf .real{fill:none;stroke:var(--verde);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.graf .area{fill:var(--verde);opacity:.14}
+.graf .ideal{fill:none;stroke:var(--soft);stroke-width:2;stroke-dasharray:5 5}
+.graf .lim{stroke:var(--ink);stroke-width:2;stroke-dasharray:4 4;opacity:.7}
+.graf .barra{fill:var(--verde)}
+.graf .barra.over{fill:var(--coral)}
+.graf .barra.atual{opacity:.55}
+.graf .cruz{stroke:var(--soft);stroke-width:1}
+.graf .ponto{fill:var(--verde);stroke:var(--card);stroke-width:2}
+.graf .hit{fill:transparent;cursor:pointer}
+.dica{position:absolute;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.35;white-space:nowrap;transform:translateX(-50%);display:none;z-index:2}
+.legenda{display:flex;gap:16px;font-size:13px;color:var(--soft);margin:6px 0 2px;flex-wrap:wrap}
+.legenda span{display:inline-flex;align-items:center;gap:6px}
+.legenda i{display:inline-block;width:18px;height:0;border-top:3px solid var(--verde);border-radius:2px}
+.legenda i.tr{border-top:2px dashed var(--soft)}
+.legenda i.bl{width:12px;height:12px;border:0;background:var(--verde);border-radius:3px}
+.legenda i.bo{width:12px;height:12px;border:0;background:var(--coral);border-radius:3px}
+.conq{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.conq:last-child{border-bottom:0}
+.conq .sel{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--trilho);color:var(--soft);font-weight:700;font-size:15px}
+.conq.ok .sel{background:var(--sol);color:#2a1d00}
+.conq .t{font-weight:700;font-size:15px}
+.conq .m{font-size:13px;color:var(--soft)}
+.conq .bar{height:8px;border-radius:5px;background:var(--trilho);margin-top:6px;overflow:hidden}
+.conq .bar i{display:block;height:100%;background:var(--sol);border-radius:5px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -126,12 +164,13 @@ button:active,.chip:active,.conta:active{transform:scale(.97);opacity:.85}
 </div>
 
 <nav><div class="in" role="tablist">
-  <button class="tab" role="tab" data-t="mes" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 9l9 5 9-5"/></svg>Envelopes</button>
+  <button class="tab" role="tab" data-t="painel" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Painel</button>
+  <button class="tab" role="tab" data-t="mes" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 9l9 5 9-5"/></svg>Envelopes</button>
   <button class="tab" role="tab" data-t="gastos" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h12M8 12h12M8 18h12"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/></svg>Gastos</button>
-  <button class="mais" id="add" aria-label="Lançar gasto">+</button>
   <button class="tab" role="tab" data-t="contas" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 9l2 2 4-4M8 16h8"/></svg>Contas</button>
   <button class="tab" role="tab" data-t="caixinha" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 10h14v9a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg>Caixinha</button>
 </div></nav>
+<button class="mais" id="add" aria-label="Lançar gasto">+</button>
 
 <div class="sheet" id="sGasto"><form id="fGasto" novalidate>
   <h3>Lançar gasto</h3>
@@ -183,7 +222,7 @@ const mudaMes = (ym, d) => { let [y,m] = ym.split('-').map(Number); m += d; if (
 const parseValor = s => { s = String(s).trim().replace(/[R$\s]/g,''); if (s.includes(',')) s = s.replace(/\./g,'').replace(',','.'); const n = parseFloat(s); return isFinite(n) ? Math.round(n*100)/100 : NaN; };
 const dataBR = iso => { const [y,m,d] = iso.split('-'); return d + '/' + m; };
 
-const st = { tab: 'mes', ym: ymDe(hoje()), cfg: null, gastos: [], pagas: {}, caixa: [], me: null, nomes: {}, pronto: false, podeEscrever: true };
+const st = { tab: 'painel', hist: {}, ym: ymDe(hoje()), cfg: null, gastos: [], pagas: {}, caixa: [], me: null, nomes: {}, pronto: false, podeEscrever: true };
 let undo = null, toastT = 0, carregando = false, assinatura = '', ultimoToque = 0, salvando = 0;
 document.addEventListener('pointerdown', () => { ultimoToque = Date.now(); }, true);
 const ocupado = () => salvando > 0 || document.querySelector('.sheet.on') || (document.activeElement && document.activeElement.tagName === 'INPUT') || Date.now() - ultimoToque < 4000;
@@ -292,7 +331,7 @@ function telaContas() {
   return `<h2>Contas fixas de ${esc(nomeMes(st.ym))}</h2><div class="resumo"><div class="box"><div class="l">Já pago</div><div class="n">${brl(pago)}</div></div><div class="box"><div class="l">Falta pagar</div><div class="n">${brl(tot - pago)}</div></div></div><div>${itens}</div><p class="aviso">Marquem cada conta assim que pagar. No mês seguinte a lista começa limpa.</p>`;
 }
 
-const CORES = { emergencia: 'var(--verde)', cartao: 'var(--coral)', carro: '#3E7C6F', viagem: 'var(--sol)' };
+const CORES = { emergencia: 'var(--verde)', cartao: 'var(--coral)', carro: 'var(--carro)', viagem: 'var(--sol)' };
 function caixinhas() { return (st.cfg.caixinhas && st.cfg.caixinhas.length) ? st.cfg.caixinhas : [{ id: 'emergencia', nome: 'Emergência', pct: 100, meta: st.cfg.metas.reserva }]; }
 function saldos() { const t = {}; for (const x of st.caixa) { const k = x.cx || 'emergencia'; t[k] = (t[k] || 0) + (x.tipo === 'retirada' ? -1 : 1) * (Number(x.valor) || 0); } return t; }
 function dividir(v) {
@@ -319,6 +358,175 @@ function telaCaixa() {
   <h2>Movimentos</h2>${itens ? `<ul class="lista">${itens}</ul>` : '<div class="vazio">Nada guardado ainda. A primeira sobra do mês começa aqui.</div>'}`;
 }
 
+
+const PLANO_INICIO = '2026-12';
+function totaisMes(gastos) { const ids = new Set(st.cfg.envelopes.map(e => e.id)); return gastos.filter(g => ids.has(g.env)).reduce((a, g) => a + (Number(g.valor) || 0), 0); }
+function limiteMes() { return st.cfg.envelopes.reduce((a, e) => a + e.limite, 0); }
+function mesesHist() { const out = []; let ym = st.ym; for (let i = 0; i < 6 && ym >= PLANO_INICIO; i++) { out.unshift(ym); ym = mudaMes(ym, -1); } return out; }
+let histPedindo = false;
+async function carregarHist() {
+  const faltam = mesesHist().filter(ym => ym !== st.ym && st.hist[ym] === undefined && ym < ymDe(hoje()));
+  if (!faltam.length || histPedindo) return;
+  histPedindo = true;
+  try {
+    const rs = await Promise.all(faltam.map(ym => api('carregar', ym).then(d => [ym, d]).catch(() => [ym, null])));
+    rs.forEach(([ym, d]) => { if (d) st.hist[ym] = totaisMes(d.gastos); });
+  } finally { histPedindo = false; }
+  if (st.tab === 'painel' && !ocupado()) render();
+}
+const nk = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1000 ? (a / 1000).toLocaleString('pt-BR', {maximumFractionDigits: 1}) + ' mil' : Math.round(a).toLocaleString('pt-BR')); };
+function escala(max) { const passos = [100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 50000]; const alvo = max / 4; const p = passos.find(x => x >= alvo) || Math.ceil(alvo / 10000) * 10000; return { passo: p, topo: Math.max(p, Math.ceil(max / p) * p) }; }
+const G = { w: 340, h: 170, l: 40, r: 10, t: 12, b: 24 };
+function gradeY(topo, passo) { let o = ''; for (let v = 0; v <= topo + 0.01; v += passo) { const y = G.t + (G.h - G.t - G.b) * (1 - v / topo); o += `<line class="grid" x1="${G.l}" x2="${G.w - G.r}" y1="${y}" y2="${y}"/><text class="eixo" x="${G.l - 6}" y="${y + 4}" text-anchor="end">${nk(v)}</text>`; } return o; }
+
+function grafRitmo(lim, diasMes, acum, ateDia) {
+  const { passo, topo } = escala(Math.max(lim, acum[acum.length - 1] || 0) * 1.05);
+  const X = d => G.l + (G.w - G.l - G.r) * (d / diasMes), Y = v => G.t + (G.h - G.t - G.b) * (1 - v / topo);
+  const pts = [[0, 0]].concat(acum.slice(0, ateDia).map((v, i) => [i + 1, v]));
+  const linha = pts.map(([d, v]) => `${X(d).toFixed(1)},${Y(v).toFixed(1)}`).join(' ');
+  const area = `${X(0)},${Y(0)} ${linha} ${X(ateDia)},${Y(0)}`;
+  const ticks = [1, 10, 20, diasMes].map(d => `<text class="eixo" x="${X(d)}" y="${G.h - 6}" text-anchor="middle">${d}</text>`).join('');
+  const ult = pts[pts.length - 1];
+  return `<div class="graf" data-graf="ritmo" data-dias="${diasMes}" data-ate="${ateDia}" data-lim="${lim}" data-acum="${acum.join(',')}" data-topo="${topo}">
+  <svg viewBox="0 0 ${G.w} ${G.h}" role="img" aria-label="Gasto acumulado no mês comparado ao ritmo planejado">${gradeY(topo, passo)}
+  <line class="ideal" x1="${X(0)}" y1="${Y(0)}" x2="${X(diasMes)}" y2="${Y(lim)}"/>
+  <polygon class="area" points="${area}"/><polyline class="real" points="${linha}"/>
+  <circle class="ponto" cx="${X(ult[0])}" cy="${Y(ult[1])}" r="5"/>${ticks}
+  <line class="cruz" x1="0" x2="0" y1="${G.t}" y2="${G.h - G.b}" style="display:none"/><circle class="ponto foco" r="5" style="display:none"/>
+  <rect class="hit" x="${G.l}" y="0" width="${G.w - G.l - G.r}" height="${G.h}"/></svg><div class="dica"></div></div>
+  <div class="legenda"><span><i></i>Gasto acumulado</span><span><i class="tr"></i>Ritmo do plano</span></div>`;
+}
+
+function grafMeses(meses, vals, lim) {
+  const { passo, topo } = escala(Math.max(lim, ...vals) * 1.08);
+  const Y = v => G.t + (G.h - G.t - G.b) * (1 - v / topo);
+  const larg = (G.w - G.l - G.r) / meses.length, bw = Math.min(38, larg * 0.6);
+  const barras = meses.map((ym, i) => {
+    const v = vals[i], x = G.l + larg * i + (larg - bw) / 2, y = Y(v), h = Math.max(0, Y(0) - y);
+    const cls = 'barra' + (v > lim ? ' over' : '') + (ym === ymDe(hoje()) ? ' atual' : '');
+    const r = Math.min(4, h / 2);
+    const path = h > 0 ? `M${x},${Y(0)} V${y + r} Q${x},${y} ${x + r},${y} H${x + bw - r} Q${x + bw},${y} ${x + bw},${y + r} V${Y(0)} Z` : '';
+    return `<path class="${cls}" d="${path}"/><text class="eixo" x="${x + bw / 2}" y="${G.h - 6}" text-anchor="middle">${mesCurto(ym).slice(0, 3)}</text><rect class="hit" data-i="${i}" x="${G.l + larg * i}" y="0" width="${larg}" height="${G.h}"/>`;
+  }).join('');
+  return `<div class="graf" data-graf="meses" data-meses="${meses.join(',')}" data-vals="${vals.join(',')}" data-lim="${lim}">
+  <svg viewBox="0 0 ${G.w} ${G.h}" role="img" aria-label="Gasto nos envelopes por mês comparado ao limite">${gradeY(topo, passo)}
+  <line class="lim" x1="${G.l}" x2="${G.w - G.r}" y1="${Y(lim)}" y2="${Y(lim)}"/>${barras}</svg><div class="dica"></div></div>
+  <div class="legenda"><span><i class="bl"></i>Dentro do limite</span><span><i class="bo"></i>Passou</span><span><i class="tr" style="border-top-color:var(--ink)"></i>Limite ${brl(lim)}</span></div>`;
+}
+
+function grafGuardado(serie) {
+  if (serie.length < 2) return '';
+  const max = Math.max(...serie.map(p => p[1]), 100);
+  const { passo, topo } = escala(max * 1.1);
+  const t0 = serie[0][0], t1 = Math.max(serie[serie.length - 1][0], t0 + 864e5);
+  const X = t => G.l + (G.w - G.l - G.r) * ((t - t0) / (t1 - t0)), Y = v => G.t + (G.h - G.t - G.b) * (1 - Math.max(0, v) / topo);
+  let linha = ''; serie.forEach(([t, v], i) => { if (i) linha += ` ${X(t).toFixed(1)},${Y(serie[i - 1][1]).toFixed(1)}`; linha += ` ${X(t).toFixed(1)},${Y(v).toFixed(1)}`; });
+  const area = `${X(t0)},${Y(0)}${linha} ${X(t1)},${Y(0)}`;
+  const fmt = t => { const d = new Date(t); return String(d.getDate()).padStart(2, '0') + '/' + String(d.getMonth() + 1).padStart(2, '0'); };
+  const ult = serie[serie.length - 1];
+  return `<div class="graf" data-graf="guardado" data-serie="${serie.map(p => p.join(':')).join(',')}" data-t0="${t0}" data-t1="${t1}" data-topo="${topo}">
+  <svg viewBox="0 0 ${G.w} ${G.h}" role="img" aria-label="Total guardado nas caixinhas ao longo do tempo">${gradeY(topo, passo)}
+  <polygon class="area" points="${area}"/><polyline class="real" points="${linha.trim()}"/><circle class="ponto" cx="${X(ult[0])}" cy="${Y(ult[1])}" r="5"/>
+  <text class="eixo" x="${X(t0)}" y="${G.h - 6}" text-anchor="start">${fmt(t0)}</text><text class="eixo" x="${X(t1)}" y="${G.h - 6}" text-anchor="end">${fmt(t1)}</text>
+  <line class="cruz" x1="0" x2="0" y1="${G.t}" y2="${G.h - G.b}" style="display:none"/><circle class="ponto foco" r="5" style="display:none"/>
+  <rect class="hit" x="${G.l}" y="0" width="${G.w - G.l - G.r}" height="${G.h}"/></svg><div class="dica"></div></div>`;
+}
+
+function dica(gr, xPx, html) { const d = gr.querySelector('.dica'); d.innerHTML = html; d.style.display = 'block'; const w = gr.clientWidth; const half = d.offsetWidth / 2; d.style.left = Math.min(w - half, Math.max(half, xPx)) + 'px'; }
+function some(gr) { const d = gr.querySelector('.dica'); if (d) d.style.display = 'none'; gr.querySelectorAll('.cruz,.foco').forEach(el => el.style.display = 'none'); }
+function mover(ev) {
+  const gr = ev.target.closest('.graf'); if (!gr) return;
+  const svg = gr.querySelector('svg'), r = svg.getBoundingClientRect(), k = G.w / r.width;
+  const xs = (ev.clientX - r.left) * k;
+  const tipo = gr.dataset.graf;
+  const marca = (cx, cy) => { const c = gr.querySelector('.cruz'), f = gr.querySelector('.foco'); c.setAttribute('x1', cx); c.setAttribute('x2', cx); c.style.display = ''; f.setAttribute('cx', cx); f.setAttribute('cy', cy); f.style.display = ''; };
+  if (tipo === 'ritmo') {
+    const dias = +gr.dataset.dias, ate = +gr.dataset.ate, lim = +gr.dataset.lim, topo = +gr.dataset.topo, acum = gr.dataset.acum.split(',').map(Number);
+    const d = Math.max(1, Math.min(ate, Math.round((xs - G.l) / (G.w - G.l - G.r) * dias))); if (!ate) return;
+    const cx = G.l + (G.w - G.l - G.r) * d / dias, v = acum[d - 1], ideal = lim * d / dias, cy = G.t + (G.h - G.t - G.b) * (1 - v / topo);
+    marca(cx, cy);
+    dica(gr, cx / k, `<b>Dia ${d}</b><br>Gasto ${brl(v)}<br>Ritmo ${brl(ideal)}`);
+  } else if (tipo === 'meses') {
+    const h = ev.target.closest('[data-i]'); if (!h) return;
+    const i = +h.dataset.i, ym = gr.dataset.meses.split(',')[i], v = +gr.dataset.vals.split(',')[i], lim = +gr.dataset.lim;
+    const cx = (+h.getAttribute('x') + +h.getAttribute('width') / 2);
+    dica(gr, cx / k, `<b>${esc(mesCurto(ym))}</b><br>Gasto ${brl(v)}<br>${v > lim ? 'Passou ' + brl(v - lim) : 'Sobrou ' + brl(lim - v)}`);
+  } else if (tipo === 'guardado') {
+    const serie = gr.dataset.serie.split(',').map(p => p.split(':').map(Number)), t0 = +gr.dataset.t0, t1 = +gr.dataset.t1, topo = +gr.dataset.topo;
+    const t = t0 + (xs - G.l) / (G.w - G.l - G.r) * (t1 - t0);
+    let p = serie[0]; for (const q of serie) if (q[0] <= t) p = q;
+    const cx = G.l + (G.w - G.l - G.r) * ((p[0] - t0) / (t1 - t0)), cy = G.t + (G.h - G.t - G.b) * (1 - Math.max(0, p[1]) / topo);
+    marca(cx, cy);
+    const dt = new Date(p[0]);
+    dica(gr, cx / k, `<b>${dt.toLocaleDateString('pt-BR')}</b><br>Guardado ${brl(p[1])}`);
+  }
+}
+$('#tela').addEventListener('pointermove', mover);
+$('#tela').addEventListener('pointerdown', mover);
+$('#tela').addEventListener('pointerleave', e => { document.querySelectorAll('.graf').forEach(some); }, true);
+document.addEventListener('pointerdown', e => { if (!e.target.closest('.graf')) document.querySelectorAll('.graf').forEach(some); });
+
+function telaPainel() {
+  const c = st.cfg, lim = limiteMes(), gasto = totaisMes(st.gastos), livre = lim - gasto;
+  const [y, m] = st.ym.split('-').map(Number), diasMes = new Date(y, m, 0).getDate();
+  const atual = ymDe(hoje()), ehAtual = st.ym === atual, passado = st.ym < atual;
+  const ateDia = ehAtual ? new Date().getDate() : passado ? diasMes : 0;
+  const ideal = lim * ateDia / diasMes, dif = ideal - gasto;
+  const diasRest = ehAtual ? diasMes - ateDia + 1 : 0;
+  // frase principal
+  let titulo, sub;
+  if (passado) { titulo = livre >= 0 ? 'Mês fechado no azul' : 'Mês fechou acima do plano'; sub = livre >= 0 ? `Sobraram ${brl(livre)} nos envelopes. Isso vira caixinha.` : `Passou ${brl(-livre)}. O próximo mês é uma página nova.`; }
+  else if (!ehAtual) { titulo = 'Mês ainda não começou'; sub = `Limite planejado de ${brl(lim)} nos envelopes.`; }
+  else if (dif >= 0) { titulo = 'No ritmo certo'; sub = `${brl(dif)} abaixo do ritmo planejado até hoje. Continuem assim!`; }
+  else if (livre > 0 && -dif <= lim * 0.05) { titulo = 'Quase no ritmo'; sub = `Só ${brl(-dif)} acima do ritmo. Dá para ajustar com calma.`; }
+  else { titulo = livre > 0 ? 'Acima do ritmo' : 'Envelopes estourados'; sub = livre > 0 ? `${brl(-dif)} acima do ritmo. Segurando ${brl(livre / diasRest)} por dia, o mês fecha no azul.` : `Passou ${brl(-livre)}. Hora de pausar os gastos não essenciais.`; }
+  const pctGasto = lim ? Math.min(100, gasto / lim * 100) : 0, pctMes = ateDia / diasMes * 100;
+  const hero = `<section class="hero"><div class="lbl">${esc(nomeMes(st.ym))}</div><div class="big" style="font-size:clamp(26px,7.5vw,34px);white-space:normal">${titulo}</div><div class="sub">${sub}</div>
+    <div class="pace" aria-hidden="true"><i style="width:${pctGasto}%"></i><b style="left:calc(${pctMes}% - 1.5px)"></b></div>
+    <div class="pace-leg"><span>${Math.round(pctGasto)}% do orçamento usado</span><span>${ehAtual ? 'hoje: ' + Math.round(pctMes) + '% do mês' : ''}</span></div></section>`;
+  // KPIs
+  const gs = gastoPorEnv();
+  const dentro = c.envelopes.filter(e => (gs[e.id] || 0) <= e.limite).length;
+  const cs = c.contas.filter(x => !x.ate || st.ym <= x.ate), pagas = cs.filter(x => st.pagas[x.id]).length;
+  const sd = saldos(), guardado = Object.values(sd).reduce((a, b) => a + b, 0);
+  const kpis = `<div class="kpis">
+    <div class="kpi"><div class="l">Livre nos envelopes</div><div class="n">${brl(livre)}</div><div class="s">${ehAtual && livre > 0 ? brl(livre / diasRest) + ' por dia' : 'de ' + brl(lim)}</div></div>
+    <div class="kpi"><div class="l">Envelopes no limite</div><div class="n">${dentro} de ${c.envelopes.length}</div><div class="s">${dentro === c.envelopes.length ? 'todos dentro' : (c.envelopes.length - dentro) + (c.envelopes.length - dentro === 1 ? ' passou' : ' passaram')}</div></div>
+    <div class="kpi"><div class="l">Contas pagas</div><div class="n">${pagas} de ${cs.length}</div><div class="s">${pagas === cs.length ? 'tudo em dia' : 'faltam ' + (cs.length - pagas)}</div></div>
+    <div class="kpi"><div class="l">Guardado</div><div class="n">${brl(guardado)}</div><div class="s">nas caixinhas</div></div></div>`;
+  // ritmo
+  const acum = []; let soma = 0; const porDia = {};
+  const ids = new Set(c.envelopes.map(e => e.id));
+  st.gastos.filter(g => ids.has(g.env)).forEach(g => { const d = Number(g.data.slice(8, 10)); porDia[d] = (porDia[d] || 0) + (Number(g.valor) || 0); });
+  for (let d = 1; d <= diasMes; d++) { soma += porDia[d] || 0; acum.push(Math.round(soma * 100) / 100); }
+  const ritmo = ateDia ? `<div class="card"><h3>Ritmo do mês</h3><p class="cap">Abaixo da linha tracejada = gastando menos que o planejado.</p>${grafRitmo(lim, diasMes, acum, ateDia)}</div>` : '';
+  // mês a mês
+  const meses = mesesHist();
+  const vals = meses.map(ym => ym === st.ym ? gasto : st.hist[ym]);
+  const prontos = vals.every(v => v !== undefined);
+  const mesesHtml = meses.length > 1 ? `<div class="card"><h3>Mês a mês</h3><p class="cap">Quanto saiu dos envelopes em cada mês.</p>${prontos ? grafMeses(meses, vals, lim) : '<div class="estado" style="padding:18px">Buscando os meses anteriores…</div>'}</div>` : '';
+  if (!prontos) setTimeout(carregarHist, 0);
+  // guardado no tempo
+  const movs = st.caixa.slice().sort((a, b) => (a.data + String(a.criado).padStart(15, '0')) < (b.data + String(b.criado).padStart(15, '0')) ? -1 : 1);
+  const serie = []; let s2 = 0;
+  for (const x of movs) { s2 += (x.tipo === 'retirada' ? -1 : 1) * (Number(x.valor) || 0); const t = new Date(x.data + 'T12:00:00').getTime(); if (serie.length && serie[serie.length - 1][0] === t) serie[serie.length - 1][1] = Math.round(s2 * 100) / 100; else serie.push([t, Math.round(s2 * 100) / 100]); }
+  if (serie.length) serie.unshift([serie[0][0] - 864e5, 0]);
+  const guardHtml = serie.length ? `<div class="card"><h3>Quanto já guardamos</h3><p class="cap">Total nas caixinhas, somando depósitos e retiradas.</p>${grafGuardado(serie)}</div>` : '';
+  // conquistas
+  const metas = c.metas, emerg = sd.emergencia || 0;
+  const passoCart = metas.cartao / 40, quadr = Math.min(40, Math.floor(Math.max(0, sd.cartao || 0) / passoCart));
+  const marcos = [1000, 2500, 5000, 10000, 20000], prox = marcos.find(v => guardado < v) || null;
+  const mesesOk = meses.filter((ym, i) => ym < atual && vals[i] !== undefined && vals[i] <= lim).length;
+  const item = (ok, simb, t, m, p) => `<div class="conq ${ok ? 'ok' : ''}"><div class="sel">${ok ? '✓' : simb}</div><div><div class="t">${t}</div><div class="m">${m}</div>${p !== null ? `<div class="bar"><i style="width:${Math.max(0, Math.min(100, p))}%"></i></div>` : ''}</div></div>`;
+  const conq = `<div class="card"><h3>Conquistas</h3>
+    ${item(emerg >= metas.reserva, '1', 'Reserva mínima', emerg >= metas.reserva ? `Completa: ${brl(emerg)} na emergência` : `${brl(emerg)} de ${brl(metas.reserva)}`, emerg >= metas.reserva ? null : emerg / metas.reserva * 100)}
+    ${item(guardado >= 1000, '2', prox ? `Próximo marco: ${brl(prox)} guardados` : 'Mais de R$ 20 mil guardados', `${brl(guardado)} até agora`, prox ? guardado / prox * 100 : null)}
+    ${item(quadr >= 10, '3', 'Termômetro do cartão', `${quadr} de 40 quadrados pintados`, quadr / 40 * 100)}
+    ${item(mesesOk > 0, '4', 'Meses dentro do plano', mesesOk ? `${mesesOk} ${mesesOk === 1 ? 'mês fechado' : 'meses fechados'} sem estourar` : 'O primeiro aparece quando o mês virar', null)}
+  </div>`;
+  return hero + kpis + '<h2>Como estamos indo</h2>' + ritmo + mesesHtml + guardHtml + conq;
+}
+
 function render() {
   $('#mesNome').textContent = mesCurto(st.ym);
   document.querySelectorAll('.tab').forEach(b => b.setAttribute('aria-selected', String(b.dataset.t === st.tab)));
@@ -326,7 +534,7 @@ function render() {
   if (!st.pronto || !st.pin) return;
   if (!st.me || !st.nomes[st.me]) return;
   if (!st.cfg) { $('#tela').innerHTML = '<div class="estado">Não foi possível abrir o plano. Toque em recarregar.</div>'; return; }
-  $('#tela').innerHTML = st.tab === 'mes' ? telaMes() : st.tab === 'gastos' ? telaGastos() : st.tab === 'contas' ? telaContas() : telaCaixa();
+  $('#tela').innerHTML = st.tab === 'painel' ? telaPainel() : st.tab === 'mes' ? telaMes() : st.tab === 'gastos' ? telaGastos() : st.tab === 'contas' ? telaContas() : telaCaixa();
 }
 
 function abrir(id) { $(id).classList.add('on'); }
